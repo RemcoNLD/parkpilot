@@ -356,6 +356,15 @@ function incidentsNode(close: () => void): HTMLElement {
     .filter((i) => byId.has(i.entityId))
     .map((i) => {
       const s0 = Date.parse(i.start);
+      // Lopend volgens het logboek (cron, elke 5 min), maar de live-stand zegt al geen storing meer:
+      // dan nu al afsluiten op het moment van de bron, zodat tabel en "Storing (0)" elkaar niet tegenspreken (0.23.4).
+      if (!i.end && !sim.on) {
+        const l = state.live.get(i.entityId);
+        if (l && l.status !== 'down') {
+          const u = l.updatedAt ? Date.parse(l.updatedAt) : NaN;
+          i = { ...i, end: new Date(Number.isFinite(u) && u > s0 ? Math.min(u, now) : Math.max(now, s0)).toISOString() };
+        }
+      }
       const e0 = i.end ? Date.parse(i.end) : Math.max(now, s0);
       const s = hours ? Math.max(s0, hours.from) : s0;
       const e = hours ? Math.min(e0, Math.max(hours.to, s)) : e0;

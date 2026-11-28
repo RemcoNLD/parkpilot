@@ -79,7 +79,8 @@ if (RICH) {
   const inc = (id, a, b, known = true) => ({ entityId: id, start: t(a), end: b ? t(b) : null, startKnown: known });
   api['/api/parks/dlp-studios/incidents'] = { date: '', from: t('00:00'), incidents: [
     inc('A3', '00:00', '09:50', false), inc('A1', '10:12', '10:31'), inc('A6', '11:15', '12:05'), inc('A1', '12:02', '12:20'),
-    inc('Z9', '12:30', '12:40'), inc('A8', '13:30', null), inc('A5', '13:41', '13:52') ] };
+    inc('Z9', '12:30', '12:40'), inc('A8', '13:30', null), inc('A5', '13:41', '13:52'),
+    inc('A3', '13:20', null) ] }; // A3: logboek zegt nog lopend, live al open → tabel sluit hem af (0.23.4)
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(now));
   api['/api/parks/dlp-studios/history/A1?ref'].date = today; api['/api/parks/dlp-studios/history/A7?ref'].date = today;
   // Programma van een andere dag (scenario days): alleen verwachte tijden, gevolgde show S2.

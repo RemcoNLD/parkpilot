@@ -8,6 +8,13 @@ export interface ChangelogEntry { version: string; date?: string; changes: strin
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.23.4',
+    date: '2026-11-28',
+    changes: ['Storingen van vandaag: een storing die volgens de live-stand al voorbij is, staat niet meer op "nu" in de tabel.'],
+    en: ['Today\'s breakdowns: a breakdown that the live status shows as over no longer reads "now" in the table.'],
+    pt: ['Avarias de hoje: uma avaria que o estado em direto já mostra como terminada deixa de aparecer como "agora" na tabela.'],
+  },
+  {
     version: '0.23.3',
     date: '2026-11-25',
     changes: ['Grafiek: heel dunne verticale lijntjes op 9, 12, 15, 18 en 21 uur.'],
